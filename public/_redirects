@@ -1,49 +1,53 @@
 # public/_redirects — Cloudflare Pages 路由：SPA 回退（/*.html、/checkout、/order/*、/customer/* 等）
 # ---- 静态资源优先（存在同名文件时不会被这些规则命中）----
+# ⚠️ rewrite 目标必须写 "/"，不能写 "/index.html"：Pages 会把 /index.html
+#    规范化成 "/" 并返回 308，导致整站跳回首页（已实测踩坑）。
+#
 # 商品页 / 分类页：原站就是 /*.html
-/*.html            /index.html   200
+/*.html            /   200
 
-# 结账（不 301，不换 URL）
-/checkout          /index.html   200
-/checkout/         /index.html   200
-/checkout/cart     /index.html   200
-/checkout/cart/    /index.html   200
-/checkout/success  /index.html   200
+# 结账（不 301/308，不换 URL）
+/checkout          /   200
+/checkout/         /   200
+/checkout/cart     /   200
+/checkout/cart/    /   200
+/checkout/success  /   200
 
 # 订单成功页
-/order/*           /index.html   200
+/order/*           /   200
 
 # 搜索
-/catalogsearch/result/    /index.html   200
-/catalogsearch/result     /index.html   200
-/catalogsearch/advanced/  /index.html   200
+/catalogsearch/result/    /   200
+/catalogsearch/result     /   200
+/catalogsearch/advanced/  /   200
 
 # 账户
-/customer/*        /index.html   200
-/wishlist/         /index.html   200
-/wishlist          /index.html   200
+/customer/*        /   200
+/wishlist/         /   200
+/wishlist          /   200
 
 # CMS / 条款 / 内容页
-/terms-and-conditions          /index.html   200
-/privacy-policy                /index.html   200
-/privacy-policy-cookie-restriction-mode  /index.html   200
-/delivery-policy               /index.html   200
-/return-and-refund-policy      /index.html   200
-/faq                           /index.html   200
-/payment-methods               /index.html   200
-/our-story                     /index.html   200
-/store-locator                 /index.html   200
-/loyalty-program               /index.html   200
-/services                      /index.html   200
-/gift-voucher                  /index.html   200
-/contact                       /index.html   200
-/bang-cong-bo-san-pham         /index.html   200
-/zerowaste                     /index.html   200
-/catering                      /index.html   200
-/catering/                     /index.html   200
-/festivehamper                 /index.html   200
-/lounge-menu                   /index.html   200
-/combo-lounge-menu             /index.html   200
-/blog                          /index.html   200
-/blog/*                        /index.html   200
-/collection.html               /index.html   200
+/terms-and-conditions          /   200
+/privacy-policy                /   200
+/privacy-policy-cookie-restriction-mode  /   200
+/delivery-policy               /   200
+/return-and-refund-policy      /   200
+/faq                           /   200
+/payment-methods               /   200
+/our-story                     /   200
+/store-locator                 /   200
+/loyalty-program               /   200
+/services                      /   200
+/gift-voucher                  /   200
+/contact                       /   200
+/bang-cong-bo-san-pham         /   200
+/zerowaste                     /   200
+/catering                      /   200
+/catering/                     /   200
+/festivehamper                 /   200
+/lounge-menu                   /   200
+/combo-lounge-menu             /   200
+/blog                          /   200
+/blog/*                        /   200
+/collection.html               /   200
+# 站内其它 .html 分类/商品（含二级路径）已由上面的 /*.html 规则覆盖

@@ -125,13 +125,9 @@ async function boot() {
       return;
     }
 
-    if (/\.html$/.test(path) || /^\/catalog\/product\/view\//.test(path)) {
-      await renderProductOrCategory();
-      return;
-    }
-
-    // CMS / 条款 / 内容页
-    await renderCms();
+    // 兜底：商品（/x 或 /x.html）→ 分类 → 条款页 → 404
+    // 兼容 Cloudflare Pages 的 clean URL（/x.html 与 /x 都能命中同一商品）
+    await renderProductOrCategory();
   } catch (e) {
     console.error(e);
     setContent(`<div class="agm-404"><h1>Something went wrong</h1><p>${esc(e.message)}</p><p><a href="/">Back to homepage</a></p></div>`);
@@ -179,7 +175,8 @@ async function renderProductOrCategory() {
     return;
   }
 
-  render404();
+  // 条款 / 内容页 → 最后回落 404
+  await renderCms();
 }
 
 async function renderSearch(q) {
