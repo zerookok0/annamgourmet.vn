@@ -1,0 +1,121 @@
+<!-- src/shell/checkout-template.html — 结账页静态骨架（构建时注入 index.html 末尾）
+ * 契约要求：卡片三字段必须是解析期就存在的同源 input，connector 才能在 defer 阶段绑定 -->
+<template id="tpl-checkout">
+  <div class="agm-checkout">
+    <div class="agm-co-head">
+      <h1 class="page-title"><span class="base">Checkout</span></h1>
+      <ol class="agm-co-steps"><li class="done">1. Cart</li><li class="active">2. Information &amp; Payment</li><li>3. Complete</li></ol>
+    </div>
+    <div class="agm-co-body">
+      <div class="agm-co-main">
+        <section class="agm-co-sec">
+          <h2 class="agm-co-title">Delivery method</h2>
+          <div class="agm-ship-methods">
+            <label class="agm-ship-opt"><input type="radio" name="ship_method" value="pickup" checked>
+              <span class="agm-ship-label"><strong>Store pickup</strong><small>Free · collect in 2 hours</small></span></label>
+            <label class="agm-ship-opt"><input type="radio" name="ship_method" value="delivery">
+              <span class="agm-ship-label"><strong>Home delivery</strong><small>25.000₫ · free from 500.000₫</small></span></label>
+          </div>
+          <div class="agm-store-pick" id="agm-store-pick">
+            <p class="agm-hint">Choose the store you want to collect from:</p>
+            <div class="agm-store-grid">
+              <label class="agm-store active"><input type="radio" name="pickup_store" value="hcm-est" checked>
+                <span class="agm-store-name">HCM - Estella</span><span class="agm-store-addr">88 Song Hanh, An Khanh Ward, Thu Duc City, HCMC</span><span class="agm-store-meta">08:00 - 22:00 · 1900 63 64 31</span></label>
+              <label class="agm-store"><input type="radio" name="pickup_store" value="hcm-pmh">
+                <span class="agm-store-name">HCM - Phu My Hung D7</span><span class="agm-store-addr">101 Nguyen Van Linh, Tan Phong Ward, District 7, HCMC</span><span class="agm-store-meta">08:00 - 22:00 · 1900 63 64 31</span></label>
+              <label class="agm-store"><input type="radio" name="pickup_store" value="hcm-taka">
+                <span class="agm-store-name">HCM - Saigon Center D1</span><span class="agm-store-addr">65 Le Loi, Ben Nghe Ward, District 1, HCMC</span><span class="agm-store-meta">09:00 - 22:00 · 1900 63 64 31</span></label>
+              <label class="agm-store"><input type="radio" name="pickup_store" value="hn-tb">
+                <span class="agm-store-name">Ha Noi - Tien Bo</span><span class="agm-store-addr">36 Tien Bo, Xuan Dinh Ward, Ha Noi</span><span class="agm-store-meta">08:00 - 21:30 · 1900 63 64 31</span></label>
+              <label class="agm-store"><input type="radio" name="pickup_store" value="hn-xd">
+                <span class="agm-store-name">Ha Noi - Xuan Dieu</span><span class="agm-store-addr">51 Xuan Dieu, Quang An Ward, Ha Noi</span><span class="agm-store-meta">08:00 - 21:30 · 1900 63 64 31</span></label>
+            </div>
+          </div>
+        </section>
+
+        <form id="bp-form" novalidate autocomplete="on">
+          <section class="agm-co-sec">
+            <h2 class="agm-co-title">Contact &amp; billing address</h2>
+            <div class="agm-fields">
+              <div class="field _required"><label for="t-name">Full name</label><input id="t-name" name="name" autocomplete="name" required></div>
+              <div class="field _required"><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field _required"><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="field _required"><label for="t-addr">Address</label><input id="t-addr" name="addr" autocomplete="address-line1" required></div>
+              <div class="field"><label for="t-city">City / Province</label><input id="t-city" name="city" autocomplete="address-level2" value="Ho Chi Minh City"></div>
+              <div class="field"><label for="t-zip">Postal code</label><input id="t-zip" name="zip" autocomplete="postal-code"></div>
+              <div class="field"><label for="t-country">Country</label>
+                <select id="t-country" name="country" autocomplete="country"><option value="VN">Vietnam</option></select></div>
+              <div class="field agm-wide"><label for="t-note">Order note (optional)</label><input id="t-note" name="note"></div>
+            </div>
+          </section>
+
+          <section class="agm-co-sec agm-payment">
+            <h2 class="agm-co-title">Payment · Credit / Debit card</h2>
+            <div class="agm-fields">
+              <div class="field agm-wide"><label for="bp-card-number">Card number</label>
+                <input id="bp-card-number" name="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="Card number"></div>
+              <div class="field"><label for="bp-card-expiry">Expiry</label>
+                <input id="bp-card-expiry" name="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="MM/YY"></div>
+              <div class="field"><label for="bp-card-cvc">CVC</label>
+                <input id="bp-card-cvc" name="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVC"></div>
+            </div>
+            <div class="total agm-total">Total <span id="bp-total" data-amount="0" data-currency="VND">0₫</span></div>
+            <div id="bp-error" role="alert" aria-live="polite"></div>
+            <button id="bp-submit" type="submit" class="action primary agm-pay-btn"><span class="agm-pay-label">Pay</span></button>
+            <p class="agm-secure">Secure payment · your card details are encrypted</p>
+          </section>
+        </form>
+      </div>
+
+      <aside class="agm-co-side">
+        <h2 class="agm-co-title">Order summary</h2>
+        <ul class="agm-lines" id="agm-lines"><li class="agm-line">Loading…</li></ul>
+        <div class="agm-sums">
+          <div><span>Subtotal</span><span id="agm-sub">0₫</span></div>
+          <div><span>Delivery</span><span id="agm-fee">Free</span></div>
+          <div class="grand"><span>Total</span><span id="agm-grand">0₫</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<script>
+/* Checkout skeleton must exist during parsing: the connector binds card fields on DOMContentLoaded. */
+(function () {
+  if (!/^\/checkout\/?$/.test(location.pathname)) return;
+  var host = document.getElementById('app');
+  var tpl = document.getElementById('tpl-checkout');
+  if (!host || !tpl) return;
+  if (host.querySelector('#bp-form')) return;
+  host.appendChild(tpl.content.cloneNode(true));
+  document.documentElement.classList.add('agm-checkout-page');
+
+  /* Same source of truth for the amount: text, data-amount and __BP_CART__ */
+  try {
+    var cart = JSON.parse(localStorage.getItem('agm_cart_v1') || '{"items":[]}');
+    var items = cart.items || [];
+    var sub = items.reduce(function (a, i) { return a + (i.price || 0) * (i.qty || 0); }, 0);
+    var method = localStorage.getItem('agm_ship_method') || 'pickup';
+    var fee = method === 'pickup' ? 0 : (sub >= 500000 ? 0 : 25000);
+    var total = sub + fee;
+    var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u20ab'; };
+    var el = document.getElementById('bp-total');
+    if (el) { el.textContent = fmt(total); el.setAttribute('data-amount', String(total)); el.setAttribute('data-currency', 'VND'); }
+    var c = window.__BP_CART__ || {};
+    c.order_number = cart.order_number || '';
+    c.currency = 'VND';
+    c.total = total;
+    c.total_amount = fmt(total);
+    c.items = items.map(function (i) { return { name: i.name, qty: i.qty, price: i.price }; });
+    c.locale = document.documentElement.lang || 'en';
+    window.__BP_CART__ = c;
+    window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c }));
+    var lb = document.querySelector('#bp-submit .agm-pay-label');
+    if (lb) lb.textContent = 'Pay ' + fmt(total);
+    var subEl = document.getElementById('agm-sub'); if (subEl) subEl.textContent = fmt(sub);
+    var feeEl = document.getElementById('agm-fee'); if (feeEl) feeEl.textContent = fee ? fmt(fee) : 'Free';
+    var grandEl = document.getElementById('agm-grand'); if (grandEl) grandEl.textContent = fmt(total);
+  } catch (e) {}
+})();
+</script>

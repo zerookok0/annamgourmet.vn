@@ -1,0 +1,108 @@
+<!--
+ * =============================================================================
+ * index.html — 站点入口（单页应用外壳）
+ * head 内按契约顺序放：UTM 捕获 → __BP_CART__ 骨架 → /bp/connector.css|js；像素 ID 由 pixel.config.js 注入
+ * ==========================================================================
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annam Gourmet - Organic Food &amp; Grocery Store</title>
+  <meta name="description" content="Annam Gourmet - the leading importer and distributor of premium food &amp; beverage in Vietnam. Shop groceries online with store pickup across HCMC and Ha Noi.">
+
+  <!-- ① UTM 捕获：同步内联，必须最先执行，且每个页面都要有 -->
+  <script>
+  (function(){
+    var K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content',
+           'utm_id','fbclid','ttclid','gclid','adset_id','campaign_id',
+           'sub1','sub2','sub3','sub4','sub5'];
+    function grab(q){var o={},p=(q||'').replace(/^\?/,'').split('&');for(var i=0;i<p.length;i++){
+      var kv=p[i].split('=');if(kv.length<2)continue;try{var k=decodeURIComponent(kv[0]);
+      if(K.indexOf(k)!==-1)o[k]=decodeURIComponent(kv.slice(1).join('='));}catch(e){}}return o;}
+    function load(){try{return JSON.parse(sessionStorage.getItem('bp_utm')||'{}')}catch(e){return {}}}
+    function save(o){try{sessionStorage.setItem('bp_utm',JSON.stringify(o))}catch(e){}
+      try{var d=new Date();d.setTime(d.getTime()+7*864e5);
+      document.cookie='bp_utm='+encodeURIComponent(JSON.stringify(o))+'; expires='+d.toUTCString()+'; path=/; SameSite=Lax';}catch(e){}}
+    var cur=load(),add=false;
+    var m=grab(location.search); for(var a in m){cur[a]=m[a];add=true}
+    try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+      if(n&&n.name){var mm=grab(n.name.split('?')[1]||'');for(var b in mm){cur[b]=mm[b];add=true}}}catch(e){}
+    try{if(document.referrer){var mm2=grab((document.referrer.split('?')[1])||'');
+      for(var c in mm2){if(!cur[c]){cur[c]=mm2[c];add=true}}}}catch(e){}
+    if(add)save(cur);
+    window.__BP_UTM__=cur;
+  })();
+  </script>
+
+  <!-- ② 购物车骨架：必须在 connector.js 之前就存在 -->
+  <script>
+    window.__BP_CART__ = {
+      order_number: "", currency: "", total: 0, total_amount: "",
+      items: [], locale: document.documentElement.lang || "en"
+    };
+  </script>
+
+  <!-- ③ connector 资源 -->
+  <link rel="stylesheet" href="/bp/connector.css">
+  <script defer src="/bp/connector.js"></script>
+
+  <!-- 主题样式（原站 CSS 全量本地化，路径与原站一致） -->
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/styles-m.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/ytextend.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/yttheme.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/css-fix.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/css-custom.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/agm.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/Agm_StoreConfirm/css/popup.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/BusinessUnit_Recommandation/css/recommandation.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/MageWorx_SearchSuiteAutocomplete/css/searchsuiteautocomplete.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/Agm_CatalogRecommended/css/recommended.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/Riverstone_ProductReviews/rltsquare_productreviewimages.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/styles-l.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/Magento_Theme/css/font-en.min.css">
+  <link rel="stylesheet" href="/static/version1794562742/frontend/Sm/market_agm/en_US/css/config_hcm-est_en.css">
+  <link rel="stylesheet" href="/css/inline-critical.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+
+  <!-- ============================================================
+       Facebook 像素
+       ★ 不要在这里改 ID ★ 唯一需要改的是仓库根目录的 pixel.config.js，
+         构建时会把它的值注入到下面这一行的引号里。
+       未配置时（仍是 __FB_PIXEL_ID__）不初始化像素，也不报错。
+       ============================================================ -->
+  <script>
+  var FB_PIXEL_ID = "__FB_PIXEL_ID__";
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.__FB_PIXEL_ID__ = FB_PIXEL_ID;
+  if (FB_PIXEL_ID && FB_PIXEL_ID.indexOf('__') !== 0) {
+    fbq('init', FB_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  </script>
+</head>
+<body id="html-body" class="cms-index-index page-layout-1column">
+<div class="page-wrapper">
+  <div id="shell-header"></div>
+  <main id="maincontent" class="page-main">
+    <div class="columns col1-layout">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12">
+            <div class="column main" id="app"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="shell-footer"></div>
+  <div id="shell-misc"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+select::-ms-expand {
+    display: none;
+}
+.review-item:after {
+    content: none;
+}
+@media (min-width: 640px) {
+    .block-content .review-items .review-item {
+        padding: 10px 0;
+    }
+    .block-content .review-items .review-item .review-title {
+        margin: 0 0 10px;
+    }
+}

@@ -1,0 +1,190 @@
+/**
+ * src/ui/shell.js — 站点外壳：注入原站 header/footer/悬浮件，并绑定搜索、菜单、购物车计数、登录态
+ */
+import headerHtml from '../shell/header.html?raw';
+import footerHtml from '../shell/footer.html?raw';
+import miscHtml from '../shell/misc.html?raw';
+import { cartTotals, cart, user, logout, wishlist, addToCart } from '../lib/store.js';
+import { VND } from '../lib/fmt.js';
+
+export function mountShell() {
+  const h = document.getElementById('shell-header');
+  if (h) h.innerHTML = headerHtml;
+  const f = document.getElementById('shell-footer');
+  if (f) f.innerHTML = footerHtml;
+  const m = document.getElementById('shell-misc');
+  if (m) m.innerHTML = miscHtml;
+
+  wireSearch();
+  wireMegaMenu();
+  wireMobileNav();
+  wireMisc();
+  updateHeader();
+
+  window.addEventListener('agm:cart-changed', updateHeader);
+  window.addEventListener('agm:auth-changed', updateHeader);
+  window.addEventListener('agm:wish-changed', updateHeader);
+}
+
+export function updateHeader() {
+  const { qty, total } = cartTotals(cart());
+  document.querySelectorAll('.minicart-wrapper .counter-number').forEach((el) => {
+    if (el.classList.contains('counter-number')) el.textContent = qty ? String(qty) : '0';
+  });
+  const cq = document.querySelector('.minicart-wrapper .counter.qty');
+  if (cq) cq.classList.toggle('empty', !qty);
+  document.querySelectorAll('.minicart-wrapper .price-minicart .price').forEach((el) => (el.textContent = VND(total)));
+
+  const w = document.querySelector('.header.links .link.wishlist .counter.qty');
+  if (w) w.textContent = wishlist().length ? `(${wishlist().length})` : '';
+
+  const u = user();
+  const auth = document.querySelector('.header.links .authorization-link');
+  if (auth) {
+    const a = auth.querySelector('a');
+    if (u) {
+      auth.setAttribute('data-label', 'or');
+      a.textContent = 'Sign Out';
+      a.setAttribute('href', '/customer/account/logout/');
+      auth.classList.add('is-logged');
+    } else {
+      a.textContent = 'Sign In';
+      a.setAttribute('href', '/customer/account/login/');
+      auth.classList.remove('is-logged');
+    }
+  }
+  const acc = document.querySelector('.header.links .myaccount-link a');
+  if (acc) acc.textContent = u ? `Hi, ${u.firstname || u.email}` : 'My Account';
+}
+
+function wireSearch() {
+  const form = document.querySelector('#search_mini_form');
+  if (!form) return;
+  form.setAttribute('action', '/catalogsearch/result/');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = (form.querySelector('input[name=q]') || {}).value || '';
+    location.href = '/catalogsearch/result/?q=' + encodeURIComponent(q.trim());
+  });
+  const input = form.querySelector('#search');
+  if (input) {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  }
+}
+
+function wireMegaMenu() {
+  document.querySelectorAll('.sm_megamenu_menu > li.parent').forEach((li) => {
+    li.addEventListener('mouseenter', () => li.classList.add('sm_megamenu_actived'));
+    li.addEventListener('mouseleave', () => li.classList.remove('sm_megamenu_actived'));
+    const head = li.querySelector('a.sm_megamenu_head');
+    if (head && head.getAttribute('href') === 'javascript:void(0)') {
+      head.addEventListener('click', (e) => {
+        e.preventDefault();
+        li.classList.toggle('sm_megamenu_actived');
+      });
+    }
+  });
+  document.querySelectorAll('.btn-sambar').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nav = btn.closest('nav');
+      if (nav) nav.classList.toggle('sambar-open');
+    });
+  });
+}
+
+function wireMobileNav() {
+  const toggle = document.querySelector('#collapse-button');
+  if (toggle) {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.body.classList.toggle('nav-active');
+      document.querySelectorAll('.navigation-mobile').forEach((n) => n.classList.toggle('is-open'));
+    });
+  }
+  document.querySelectorAll('.navigation-mobile .touch-button').forEach(() => {});
+}
+
+function wireMisc() {
+  // cookie 条
+  document.querySelectorAll('.cookie .action.allow, .cookie .action.primary').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const box = b.closest('.message');
+      if (box) box.remove();
+    })
+  );
+  document.querySelectorAll('.cookie .action.decline').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const box = b.closest('.message');
+      if (box) box.remove();
+    })
+  );
+  // 返回顶部
+  document.querySelectorAll('#yt-totop-fix, .back-to-top, .totop').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  );
+  // 门店切换 / 语言切换：留在本站
+  document.querySelectorAll('.switcher-trigger').forEach((t) =>
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const dd = t.parentElement.querySelector('.switcher-dropdown');
+      if (dd) dd.classList.toggle('is-open');
+    })
+  );
+  document.querySelectorAll('.switcher-dropdown a[href="/#"]').forEach((a) =>
+    a.addEventListener('click', (e) => e.preventDefault())
+  );
+}
+
+/* 全局加购 / 愿望清单点击代理 */
+export function wireGlobalClicks(getProduct) {
+  document.addEventListener('click', async (e) => {
+    const cartBtn = e.target.closest('button.tocart, .action.tocart');
+    if (cartBtn) {
+      e.preventDefault();
+      const holder = cartBtn.closest('[data-product-key]');
+      const key = holder && holder.getAttribute('data-product-key');
+      const p = key ? await getProduct(key) : null;
+      if (p) {
+        addToCart(p, 1);
+        toast(`${p.name} 已加入购物车`);
+      }
+      return;
+    }
+    const wish = e.target.closest('.towishlist');
+    if (wish) {
+      e.preventDefault();
+      const holder = wish.closest('[data-product-key]');
+      const key = holder && holder.getAttribute('data-product-key');
+      const p = key ? await getProduct(key) : null;
+      if (p) toast('已加入愿望清单');
+    }
+  });
+}
+
+export function toast(msg) {
+  let el = document.querySelector('.agm-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'agm-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('is-show'), 2600);
+}
+
+export function logoutNow() {
+  logout();
+  location.href = '/';
+}

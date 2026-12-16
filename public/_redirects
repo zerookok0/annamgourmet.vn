@@ -1,0 +1,49 @@
+# public/_redirects — Cloudflare Pages 路由：SPA 回退（/*.html、/checkout、/order/*、/customer/* 等）
+# ---- 静态资源优先（存在同名文件时不会被这些规则命中）----
+# 商品页 / 分类页：原站就是 /*.html
+/*.html            /index.html   200
+
+# 结账（不 301，不换 URL）
+/checkout          /index.html   200
+/checkout/         /index.html   200
+/checkout/cart     /index.html   200
+/checkout/cart/    /index.html   200
+/checkout/success  /index.html   200
+
+# 订单成功页
+/order/*           /index.html   200
+
+# 搜索
+/catalogsearch/result/    /index.html   200
+/catalogsearch/result     /index.html   200
+/catalogsearch/advanced/  /index.html   200
+
+# 账户
+/customer/*        /index.html   200
+/wishlist/         /index.html   200
+/wishlist          /index.html   200
+
+# CMS / 条款 / 内容页
+/terms-and-conditions          /index.html   200
+/privacy-policy                /index.html   200
+/privacy-policy-cookie-restriction-mode  /index.html   200
+/delivery-policy               /index.html   200
+/return-and-refund-policy      /index.html   200
+/faq                           /index.html   200
+/payment-methods               /index.html   200
+/our-story                     /index.html   200
+/store-locator                 /index.html   200
+/loyalty-program               /index.html   200
+/services                      /index.html   200
+/gift-voucher                  /index.html   200
+/contact                       /index.html   200
+/bang-cong-bo-san-pham         /index.html   200
+/zerowaste                     /index.html   200
+/catering                      /index.html   200
+/catering/                     /index.html   200
+/festivehamper                 /index.html   200
+/lounge-menu                   /index.html   200
+/combo-lounge-menu             /index.html   200
+/blog                          /index.html   200
+/blog/*                        /index.html   200
+/collection.html               /index.html   200

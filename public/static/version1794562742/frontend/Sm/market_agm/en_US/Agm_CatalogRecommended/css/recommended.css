@@ -1,0 +1,13 @@
+#listingtabs_recommended .owl-controls .owl-nav { position: absolute; top: -56px; right: 0; }
+#listingtabs_recommended .owl-controls .owl-nav div { background-color: transparent; border: 1px solid rgb(196, 196, 196); color: rgb(196, 196, 196); height: 24px; width: 24px; margin: 0px; }
+#listingtabs_recommended .owl-controls .owl-nav div.owl-next::before { font-size: 20px; line-height: 22px !important; color: rgb(196, 196, 196); }
+#listingtabs_recommended .owl-controls .owl-nav div.owl-prev { margin-right: 5px; }
+#listingtabs_recommended .owl-controls .owl-nav div.owl-prev::before { font-size: 20px; line-height: 22px !important; color: rgb(196, 196, 196); }
+#listingtabs_recommended .owl-controls .owl-nav div::before { line-height: 29px; }
+#listingtabs_recommended .owl-controls .owl-nav div:hover { color: rgb(255, 255, 255); }
+#listingtabs_recommended .owl-controls .owl-nav div:hover::before { color: rgb(196, 196, 196); }
+@media (max-width: 767px) {
+    #listingtabs_recommended .title-home-page {
+        font-size: 13px;
+    }
+}

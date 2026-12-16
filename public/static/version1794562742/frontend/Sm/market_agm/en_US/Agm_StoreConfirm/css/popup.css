@@ -1,0 +1,369 @@
+/* CALENDAR */
+.ui-datepicker {
+    z-index: 99999999 !important;
+}
+
+/* AGM POPUP */
+.text-bold {
+    font-size: 15px;
+    font-weight: bold;
+}
+.fancybox-lock {
+    overflow-y: scroll !important;
+}
+
+.fancybox-overlay {
+    z-index: 99;
+    background-color: transparent;
+    height: 280px !important;
+}
+.fancybox-inner {
+    height: 280px !important;
+}
+.newsletter-cdz-popup-content .modal-popup .field.required > .label::after {
+    content: '*';
+    color: #e02b27;
+    font-size: 1.2rem;
+    margin: 0 0 0 2px;
+}
+.newsletter-cdz-popup-content .modal-popup .modal-header,
+.newsletter-cdz-popup-content .modal-popup .modal-content,
+.newsletter-cdz-popup-content .modal-popup .modal-footer {
+    padding: 0 !important;
+    border: 0;
+}
+.newsletter-cdz-popup-content .cdz-popup-newsletter-left,
+.newsletter-cdz-popup-content .cdz-popup-newsletter-right {
+    width: 100%;
+    float: left;
+}
+.newsletter-cdz-popup-content .cdz-popup-newsletter-left,
+.newsletter-cdz-popup-content .cdz-popup-newsletter-right {
+    float: right;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content .popup-content-ads .block.newsletter .field {
+    margin-bottom: 20px;
+}
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content .popup-content-ads .block.newsletter .field .control:before {
+    display: none;
+}
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content .popup-content-ads .block.newsletter .actions {
+    display: block;
+    width: 100%;
+}
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content .popup-content-ads .block.newsletter .actions .action.subscribe {
+    width: 100%;
+}
+
+.newsletter-cdz-popup-content .block-popup-content .actions .action.primary {
+    width: 100%;
+    font-size: 16px;
+}
+
+.newsletter-cdz-popup-content .modal-header > .action-close {
+    display: none;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content {
+    padding: 14px;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content .logo-popup {
+    max-width: 126px;
+    margin: auto;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content #sc_dob {
+    border-radius: 0;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter .choose-dlv {
+    font-size: 15px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.popup-content-newsletter .action.subscribe{
+    width: 100%;
+}
+
+.newsletter-cdz-popup-content .img-responsive {
+    width: 100%;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter-right {
+    position:relative;
+}
+
+/*begin::checkbox*/
+.newsletter-cdz-popup-content .container {
+    display: block;
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    color: #333;
+}
+
+.newsletter-cdz-popup-content  .container {
+    background: transparent;
+}
+
+.cdz-popup-newsletter-left .popup-banner,
+.cdz-popup-newsletter-left .popup-banner .banner,
+.cdz-popup-newsletter-left .popup-banner .banner img {
+    height: 100%;
+}
+
+.newsletter-cdz-popup-content .container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.newsletter-cdz-popup-content .actions {
+    margin-top: 18px;
+}
+
+.newsletter-cdz-popup-content .action-subscribe {
+    display: block;
+    width: 100%;
+    background: #000000;
+    text-align: center;
+    vertical-align: middle;
+    padding: 6px;
+    color: #fff !important;
+    text-decoration: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+.popup-content-ads .warn {
+    color: #D80027;
+    font-size: 12px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter-left .banner {
+    text-align: center;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter-left .banner .age-img-left {
+    height: 100%;
+    width: 100%;
+}
+
+.newsletter-cdz-popup-content #popup-container .container-field {
+    display: flex;
+}
+
+.newsletter-cdz-popup-content #popup-container .container-field .field {
+    margin-bottom: 15px;
+    width: 50%;
+}
+
+.newsletter-cdz-popup-content #popup-container .container-field .field:first-child {
+    margin-right: 3px;
+}
+
+.newsletter-cdz-popup-content #popup-container .container-field .field:last-child {
+    margin-left: 3px;
+}
+
+.newsletter-cdz-popup-content .cdz-popup-newsletter {
+    background-color: #f4f4f4;
+}
+
+.cdz-popup-newsletter #sc_dob-error.mage-error {
+    width: 100%;
+    float: left;
+}
+
+.cdz-popup-newsletter .no-width-heigh {
+    width: 0px;
+    height: 0px;
+    overflow:hidden;
+}
+
+.cdz-popup-newsletter .customer-dob {
+    margin-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.cdz-popup-newsletter .customer-dob:before,
+.cdz-popup-newsletter .customer-dob:after {
+    content: " ";
+    display: table;
+}
+
+.cdz-popup-newsletter .customer-dob input.dob {
+    width: 100%;
+    border-radius: 4px;
+    float: left;
+}
+
+.cdz-popup-newsletter .customer-dob input + button {
+    display: none;
+    width: 40%;
+    margin-bottom: 0;
+    height: 34px;
+    border-radius: 0 4px 4px 0;
+    vertical-align: inherit;
+    float: left;
+}
+
+.cdz-popup-newsletter .sc-region-code {
+    margin-bottom: 12px;
+}
+
+.cdz-popup-newsletter .sc-region-code label,
+.cdz-popup-newsletter .sc-district-wrapper label {
+    font-weight: bold;
+}
+
+.cdz-popup-newsletter .sc-region-code .control,
+.cdz-popup-newsletter .sc-district-wrapper .control {
+    margin-top: 5px;
+}
+
+.ui-datepicker .ui-datepicker-title select {
+    height: 32px;
+}
+
+.ui-datepicker .ui-datepicker-title {
+    margin: 0 1.3em;
+}
+
+.ui-datepicker .ui-datepicker-title .ui-datepicker-month {
+    margin-right: 1%;
+}
+
+.ui-datepicker .ui-datepicker-prev, .ui-datepicker .ui-datepicker-next {
+    top: 7px;
+}
+
+.ui-datepicker .ui-datepicker-next span {
+    border-color: transparent transparent transparent #a5181c;
+}
+
+
+.ui-datepicker .ui-datepicker-prev span {
+    border-color: transparent #a5181c transparent transparent;
+}
+
+.ui-datepicker {
+    background: #fff;
+}
+
+.popup-content-newsletter .input-text::placeholder ,
+.popup-content-newsletter input#sc_dob::placeholder{
+    color: #919191;
+}
+
+.popup-content-newsletter #input-confirm-age ~ #input-confirm-age-error {
+    display: none;
+}
+
+.popup-content-newsletter #input-confirm-age.mage-error ~ #input-confirm-age-error {
+    display: block;
+    color: #e02b27;
+    margin-left: -24px;
+    margin-top: 3px;
+}
+
+.newsletter-cdz-popup-content .modal-popup .modal-footer,
+.newsletter-cdz-popup-content .modal-popup .modal-header {
+    display: none;
+}
+.newsletter-cdz-popup-content .field.required > .label::after {
+    content: "*";
+    color: rgb(224, 43, 39);
+    font-size: 1.2rem;
+    margin: 0 0 0 2px;
+}
+.fancybox-wrap.fancybox-desktop.fancybox-type-inline.fancybox-opened {
+    top: 0 !important;
+}
+.store-confirm .fancybox-close {
+    visibility: hidden;
+}
+@media (min-width: 1024px) {
+    .newsletter-cdz-popup-content .modal-popup .modal-inner-wrap {
+        width: 727px !important;
+    }
+}
+
+@media (max-width: 932px) {
+    .newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content {
+        padding: 23px 20px 15px;
+    }
+}
+
+@media (max-width: 887px) {
+    .newsletter-cdz-popup-content .cdz-popup-newsletter-left .banner .age-img-left {
+        min-height: 515px;
+    }
+}
+
+@media (max-width: 816px) {
+    .newsletter-cdz-popup-content .cdz-popup-newsletter-left .banner .age-img-left {
+        min-height: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .newsletter-cdz-popup-content .cdz-popup-newsletter {
+        display: flex;
+    }
+
+    .newsletter-cdz-popup-content .form-relative {
+        bottom: 0;
+        width: 100%;
+        left: 0;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    .newsletter-cdz-popup-content .cdz-popup-newsletter-left {
+        display: none;
+    }
+    .newsletter-cdz-popup-content .cdz-popup-newsletter-left,
+    .newsletter-cdz-popup-content .cdz-popup-newsletter-right {
+        width: 100%;
+        float: left;
+    }
+
+    .newsletter-cdz-popup-content .form-relative {
+        bottom: 0;
+        width: 100%;
+        left: 0;
+        padding: 25px 10px 0 10px;
+    }
+
+    .newsletter-cdz-popup-content .cdz-popup-newsletter .popup-content {
+        padding: 20px;
+    }
+}
+
+/* The location popup's overlay is a transparent 280px strip (z-index 99, above) and the
+   popup box is rendered inside it. Let clicks/hover pass through the transparent strip so the
+   header (store/language switchers, account links, main menu) stays usable, while the
+   popup box itself stays on top and clickable. */
+.fancybox-overlay {
+    pointer-events: none;
+}
+.fancybox-overlay .fancybox-wrap {
+    pointer-events: auto;
+}

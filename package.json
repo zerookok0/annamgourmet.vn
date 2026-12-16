@@ -1,0 +1,27 @@
+{
+  "name": "annam-gourmet-shop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "crawl:list": "node scripts/01-crawl-list.mjs",
+    "crawl:products": "node scripts/02-crawl-products.mjs",
+    "assets:css": "node scripts/03-css.mjs",
+    "assets:img": "node scripts/04-images.mjs",
+    "shell": "node scripts/05-shell.mjs",
+    "data": "node scripts/06-data.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.11",
+    "ws": "^8.23.2"
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true,
+    "esbuild@0.21.5": true
+  }
+}
