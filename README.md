@@ -76,6 +76,17 @@ export const FB_PIXEL_ID = '__FB_PIXEL_ID__';   // ← 把引号里的换成你�
 
 ---
 
+## 常见坑（已踩过，别再踩）
+
+1. **`_redirects` 的 rewrite 目标必须写 `/`，不能写 `/index.html`**
+   Cloudflare Pages 会把 `/index.html` 规范化成 `/` 并返回 **308**，结果所有
+   `.html` 商品/分类页、`/checkout`、条款页全部被 308 踢回首页（现象：只有首页能开）。
+   正确写法：`/*.html    /    200`。
+2. **仓库别太大**：9.4k 文件 / 154MB 的 clone 要 1–3 分钟；超过 10 分钟基本是队列问题，
+   可以改用 `npx wrangler pages deploy dist --project-name=xxx` 直接上传 `dist`，跳过 clone。
+3. **文件名保持 ASCII**：`建站结账页契约.md` 这类名字在非 UTF-8 locale 的构建容器里
+   可能在 checkout 阶段卡住，已全部改成 ASCII。
+
 ## 部署（Cloudflare Pages）
 
 | 项 | 值 |
