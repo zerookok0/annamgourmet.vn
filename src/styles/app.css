@@ -492,8 +492,22 @@ table.data.table td { border-bottom: 1px solid var(--agm-line); padding: 10px 8p
 }
 .message.global.cookie .action.decline { background: #fff; color: #111; }
 
-/* ---------- 顶部购物车角标 ---------- */
-.minicart-wrapper .counter.qty {
+/* ---------- Logo：手机端和桌面端同一个（原站手机端用的是另一张 logo-mobile.png） ---------- */
+.logo-wrapper .logo-sm,
+.logo-wrapper img.logo-sm { display: none !important; }
+.logo-wrapper .logo-lg,
+.logo-wrapper img.logo-lg { display: block !important; }
+@media (max-width: 991px) {
+  .logo-header { display: flex; align-items: center; }
+  .logo-header .logo-wrapper { padding: 0; }
+  .logo-header .logo-wrapper img.logo-lg { width: 84px; height: auto; }
+}
+@media (max-width: 767px) {
+  .logo-header .logo-wrapper img.logo-lg { width: 70px; height: auto; }
+  .logo-header .logo-wrapper { height: auto; }
+}
+
+/* ---------- 顶部购物车角标 ---------- */.minicart-wrapper .counter.qty {
   display: inline-flex !important; flex-direction: row; align-items: center; gap: 8px;
   line-height: 1; height: auto; min-width: 0; background: none; padding: 0;
 }

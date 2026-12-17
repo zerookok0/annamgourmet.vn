@@ -133,19 +133,38 @@ function wireMobileNav() {
 }
 
 function wireMisc() {
-  // cookie 条
-  document.querySelectorAll('.cookie .action.allow, .cookie .action.primary').forEach((b) =>
+  /* Cookie 提示：选过一次就永久不再弹（localStorage + cookie 双写） */
+  const COOKIE_KEY = 'agm_cookie_choice';
+  const cookieBox = document.querySelector('.message.global.cookie');
+  const hideCookie = () => {
+    document.querySelectorAll('.message.global.cookie').forEach((el) => el.remove());
+  };
+  const remember = (choice) => {
+    try {
+      localStorage.setItem(COOKIE_KEY, choice);
+      const d = new Date(Date.now() + 365 * 24 * 3600 * 1000).toUTCString();
+      document.cookie = `user_allowed_save_cookie=${choice === 'allow' ? 1 : 0}; path=/; expires=${d}; SameSite=Lax`;
+    } catch (e) {}
+    hideCookie();
+  };
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem(COOKIE_KEY);
+  } catch (e) {}
+  if (saved) hideCookie();
+  else if (cookieBox) cookieBox.hidden = false;
+
+  document.querySelectorAll('#btn-cookie-allow, .cookie .action.allow').forEach((b) =>
     b.addEventListener('click', (e) => {
       e.preventDefault();
-      const box = b.closest('.message');
-      if (box) box.remove();
+      remember('allow');
     })
   );
-  document.querySelectorAll('.cookie .action.decline').forEach((b) =>
+  document.querySelectorAll('#btn-cookie-refuse, .cookie .action.refuse, .cookie .action.decline').forEach((b) =>
     b.addEventListener('click', (e) => {
       e.preventDefault();
-      const box = b.closest('.message');
-      if (box) box.remove();
+      remember('refuse');
     })
   );
   // 返回顶部
