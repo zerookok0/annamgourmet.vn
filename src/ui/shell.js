@@ -10,9 +10,8 @@ import { VND } from '../lib/fmt.js';
 /* 结账页应付金额（自提 0 运费；配送满 500.000₫ 免运费） */
 function computeShipTotal() {
   const { total } = cartTotals(cart());
-  const method = localStorage.getItem('agm_ship_method') || 'pickup';
-  const fee = method === 'pickup' ? 0 : total >= 500000 ? 0 : 25000;
-  return total + fee;
+  /* 自提 / 配送都免运费（越南当地习惯） */
+  return total;
 }
 
 export function mountShell() {

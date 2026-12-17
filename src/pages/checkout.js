@@ -91,7 +91,8 @@ export function computeTotals() {
   const c = cart();
   const { total } = cartTotals(c);
   const method = localStorage.getItem('agm_ship_method') || 'pickup';
-  const fee = method === 'pickup' ? 0 : total >= FREE_FROM ? 0 : DELIVERY_FEE;
+  /* 越南当地习惯：自提和配送都免运费 */
+  const fee = 0;
   return { sub: total, fee, total: total + fee, method, items: c.items };
 }
 
@@ -114,6 +115,13 @@ export function syncCartBridge() {
     el.dataset.amount = String(c.total);
     el.dataset.currency = 'VND';
   }
+  /* connector 在 DOMContentLoaded 才绑定，解析期那次 bp:cart-ready 它会漏掉 →
+     这里（模块执行时已在 DCL 之后）再广播一次，window + document 都发。
+     这就是「Pay 要点两次」的根因：第一次点击时 connector 手里没有购物车数据。 */
+  try {
+    window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c }));
+    document.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c }));
+  } catch (e) {}
   /* 给 /api/cart 兜底用（connector 读不到全局变量时会回落到该接口） */
   try {
     const meta = encodeURIComponent(
@@ -217,8 +225,10 @@ export function initCheckout() {
         phone: fd.get('phone') || '',
         addr: fd.get('addr') || '',
         city: fd.get('city') || '',
-        zip: fd.get('zip') || '',
-        country: fd.get('country') || 'VN',
+        district: fd.get('district') || '',
+        ward: fd.get('ward') || '',
+        note: fd.get('note') || '',
+        country: 'VN',
       },
       store: localStorage.getItem('agm_store') || 'hcm-est',
       ship: t.method,

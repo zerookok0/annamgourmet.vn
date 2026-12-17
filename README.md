@@ -131,12 +131,18 @@ CSP 已放行 `https://connect.facebook.net`（`script-src`）与 `https://www.f
   connector 在 defer 阶段一定能拿到 `#bp-card-number / #bp-card-expiry / #bp-card-cvc`。
 - 三个卡字段是同源普通 `<input type="text">`，无框架、无 Shadow DOM、无 iframe。
 - `#bp-total` 三处同源：文本 `159.200₫` / `data-amount="159200"` / `__BP_CART__.total_amount`；
-  切配送方式（门店自提 / 同城配送 25.000₫）时同步刷新。
+  入口在右侧 Order summary，切配送方式时同步刷新。
 - `#bp-error` 常驻空串；`#bp-submit` 只用 `aria-busy`，**不 disabled**；站点**不注册** `submit`/`click`
   的 `preventDefault`（只在冒泡阶段做本地快照）。
-- `POST /api/checkout`：永远 `200 + JSON`，`order_number` 原样返回、同号幂等、不 302、无验证码。
-- 支付方式：**仅信用卡**（无 COD、无 PayPal —— 用的是「仅卡付版」bp 包）；配送：门店自提（5 家）默认。
-- 成功页 `/order/<order_number>`：订单摘要 + 自提门店 / 收货地址。
+- **`bp:cart-ready` 必须同时 dispatch 到 `window` 和 `document`，并且在 DOMContentLoaded 之后补发**
+  （connector 在 DCL 才绑定监听，解析期那一次它会漏掉 → 手里没有购物车 → 第一次点 Pay 无反应）。
+  `syncCartBridge()` 每次 hydrate 都会补发，实测 `BPConnector.cart()` 能拿到正确金额与行数。
+- 结账表单按越南本地习惯：**没有邮编 / 没有国家选择**，
+  字段为 姓名、电话、Email、地址（门牌+街道）、Tỉnh/Thành phố（省/市，下拉）、Quận/Huyện（郡/县）、
+  Phường/Xã（坊/社）、订单备注；`POST /api/checkout` 的快照里带 `district` / `ward`，`country` 固定 `VN`。
+- **运费：自提和配送都是 0₫（免运费）**，Order summary 的 Delivery 恒显示 `Free`。
+- 支付方式：**仅信用卡**（无 COD、无 PayPal —— 用的是「仅卡付版」bp 包）；配送方式默认门店自提（17 家门店）。
+- 成功页 `/order/<order_number>`：订单摘要 + 自提门店 / 收货地址（地址含坊、郡、省市）。
 
 ---
 

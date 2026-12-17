@@ -247,7 +247,11 @@ function renderOrderPage(num) {
       </div>
       <div class="agm-success-block">
         <h2>${o.ship === 'delivery' ? 'Delivery address' : 'Store pickup'}</h2>
-        <p>${o.ship === 'delivery' ? esc((o.customer || {}).addr || '') + '<br>' + esc((o.customer || {}).city || '') : esc(o.store || 'HCM - Estella')}</p>
+        <p>${o.ship === 'delivery'
+          ? [esc((o.customer || {}).addr || ''), esc((o.customer || {}).ward || ''), esc((o.customer || {}).district || ''), esc((o.customer || {}).city || '')]
+              .filter(Boolean)
+              .join('<br>')
+          : esc(o.storeName || o.store || 'HCM - Estella')}</p>
         <h2>Need help?</h2><p>Hotline <a href="tel:1900636431">1900 63 64 31</a></p>
       </div>
     </div>

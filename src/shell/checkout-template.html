@@ -14,7 +14,7 @@
             <label class="agm-ship-opt"><input type="radio" name="ship_method" value="pickup" checked>
               <span class="agm-ship-label"><strong>Store pickup</strong><small>Free · collect in 2 hours</small></span></label>
             <label class="agm-ship-opt"><input type="radio" name="ship_method" value="delivery">
-              <span class="agm-ship-label"><strong>Home delivery</strong><small>25.000₫ · free from 500.000₫</small></span></label>
+              <span class="agm-ship-label"><strong>Home delivery</strong><small>Free · same day in HCMC &amp; Ha Noi</small></span></label>
           </div>
           <div class="agm-store-pick" id="agm-store-pick">
             <p class="agm-hint" id="agm-store-hint">Tap a store to collect your order from (17 stores):</p>
@@ -25,17 +25,30 @@
 
         <form id="bp-form" novalidate autocomplete="on">
           <section class="agm-co-sec">
-            <h2 class="agm-co-title">Contact &amp; billing address</h2>
+            <h2 class="agm-co-title">Contact &amp; delivery address</h2>
             <div class="agm-fields">
               <div class="field _required"><label for="t-name">Full name</label><input id="t-name" name="name" autocomplete="name" required></div>
-              <div class="field _required"><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email" required></div>
-              <div class="field _required"><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" required></div>
-              <div class="field _required"><label for="t-addr">Address</label><input id="t-addr" name="addr" autocomplete="address-line1" required></div>
-              <div class="field"><label for="t-city">City / Province</label><input id="t-city" name="city" autocomplete="address-level2" value="Ho Chi Minh City"></div>
-              <div class="field"><label for="t-zip">Postal code</label><input id="t-zip" name="zip" autocomplete="postal-code"></div>
-              <div class="field"><label for="t-country">Country</label>
-                <select id="t-country" name="country" autocomplete="country"><option value="VN">Vietnam</option></select></div>
-              <div class="field agm-wide"><label for="t-note">Order note (optional)</label><input id="t-note" name="note"></div>
+              <div class="field _required"><label for="t-phone">Phone number</label><input id="t-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required></div>
+              <div class="field agm-wide"><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+              <div class="field agm-wide _required"><label for="t-addr">Address (house number, street)</label><input id="t-addr" name="addr" autocomplete="address-line1" placeholder="12 Nguyen Hue" required></div>
+              <div class="field"><label for="t-city">Tỉnh / Thành phố · Province</label>
+                <select id="t-city" name="city" autocomplete="address-level1">
+                  <option>Ho Chi Minh City</option>
+                  <option>Ha Noi</option>
+                  <option>Da Nang</option>
+                  <option>Hai Phong</option>
+                  <option>Can Tho</option>
+                  <option>Binh Duong</option>
+                  <option>Dong Nai</option>
+                  <option>Ba Ria - Vung Tau</option>
+                  <option>Khanh Hoa</option>
+                  <option>Long An</option>
+                  <option>Quang Ninh</option>
+                  <option>Nghe An</option>
+                </select></div>
+              <div class="field"><label for="t-district">Quận / Huyện · District</label><input id="t-district" name="district" autocomplete="address-level2" placeholder="District 1"></div>
+              <div class="field"><label for="t-ward">Phường / Xã · Ward</label><input id="t-ward" name="ward" autocomplete="address-level3" placeholder="Ben Nghe Ward"></div>
+              <div class="field agm-wide"><label for="t-note">Order note (optional)</label><input id="t-note" name="note" placeholder="Giao giờ hành chính, gọi trước khi giao…"></div>
             </div>
           </section>
 
@@ -102,7 +115,16 @@
     c.items = items.map(function (i) { return { name: i.name, qty: i.qty, price: i.price }; });
     c.locale = document.documentElement.lang || 'en';
     window.__BP_CART__ = c;
-    window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c }));
+    /* window + document 都发；再在 DOMContentLoaded 补一次（connector 那时才绑定） */
+    var ready = function () {
+      try {
+        window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: window.__BP_CART__ || c }));
+        document.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: window.__BP_CART__ || c }));
+      } catch (e) {}
+    };
+    ready();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else setTimeout(ready, 0);
     var lb = document.querySelector('#bp-submit .agm-pay-label');
     if (lb) lb.textContent = 'Pay now';
     var subEl = document.getElementById('agm-sub'); if (subEl) subEl.textContent = fmt(sub);
