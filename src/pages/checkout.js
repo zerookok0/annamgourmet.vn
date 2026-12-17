@@ -157,13 +157,12 @@ export function hydrateCheckout() {
   };
   set('agm-sub', VND(t.sub));
   set('agm-fee', t.fee ? VND(t.fee) : 'Free');
-  set('agm-grand', VND(t.total));
-
+  /* 金额只出现在右侧 Order summary（#bp-total 就在那里）；卡号下方只留安全提示 */
   const btn = document.getElementById('bp-submit');
   if (btn) {
     const lb = btn.querySelector('.agm-pay-label');
-    if (lb) lb.textContent = `Pay ${VND(t.total)}`;
-    else btn.textContent = `Pay ${VND(t.total)}`;
+    if (lb) lb.textContent = 'Pay now';
+    else btn.textContent = 'Pay now';
   }
 
   const u = user();

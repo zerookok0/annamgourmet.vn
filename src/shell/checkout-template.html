@@ -21,7 +21,6 @@
             <div class="agm-store-grid" id="agm-store-grid"></div>
             <div class="agm-store-selected" id="agm-store-selected" hidden></div>
           </div>
-          </div>
         </section>
 
         <form id="bp-form" novalidate autocomplete="on">
@@ -50,10 +49,12 @@
               <div class="field"><label for="bp-card-cvc">CVC</label>
                 <input id="bp-card-cvc" name="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVC"></div>
             </div>
-            <div class="total agm-total">Total <span id="bp-total" data-amount="0" data-currency="VND">0₫</span></div>
+            <div class="agm-secure-note" role="note">
+              <span class="agm-lock" aria-hidden="true">🔒</span>
+              <span>Your card details are encrypted and sent directly to the issuing bank over a secure channel. We never store your card number, expiry or CVC.</span>
+            </div>
             <div id="bp-error" role="alert" aria-live="polite"></div>
-            <button id="bp-submit" type="submit" class="action primary agm-pay-btn"><span class="agm-pay-label">Pay</span></button>
-            <p class="agm-secure">Secure payment · your card details are encrypted</p>
+            <button id="bp-submit" type="submit" class="action primary agm-pay-btn"><span class="agm-pay-label">Pay now</span></button>
           </section>
         </form>
       </div>
@@ -64,7 +65,7 @@
         <div class="agm-sums">
           <div><span>Subtotal</span><span id="agm-sub">0₫</span></div>
           <div><span>Delivery</span><span id="agm-fee">Free</span></div>
-          <div class="grand"><span>Total</span><span id="agm-grand">0₫</span></div>
+          <div class="grand"><span>Total</span><span id="bp-total" data-amount="0" data-currency="VND">0₫</span></div>
         </div>
       </aside>
     </div>
@@ -103,10 +104,9 @@
     window.__BP_CART__ = c;
     window.dispatchEvent(new CustomEvent('bp:cart-ready', { detail: c }));
     var lb = document.querySelector('#bp-submit .agm-pay-label');
-    if (lb) lb.textContent = 'Pay ' + fmt(total);
+    if (lb) lb.textContent = 'Pay now';
     var subEl = document.getElementById('agm-sub'); if (subEl) subEl.textContent = fmt(sub);
     var feeEl = document.getElementById('agm-fee'); if (feeEl) feeEl.textContent = fee ? fmt(fee) : 'Free';
-    var grandEl = document.getElementById('agm-grand'); if (grandEl) grandEl.textContent = fmt(total);
   } catch (e) {}
 })();
 </script>
