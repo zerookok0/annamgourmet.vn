@@ -7,6 +7,14 @@ import miscHtml from '../shell/misc.html?raw';
 import { cartTotals, cart, user, logout, wishlist, addToCart } from '../lib/store.js';
 import { VND } from '../lib/fmt.js';
 
+/* 结账页应付金额（自提 0 运费；配送满 500.000₫ 免运费） */
+function computeShipTotal() {
+  const { total } = cartTotals(cart());
+  const method = localStorage.getItem('agm_ship_method') || 'pickup';
+  const fee = method === 'pickup' ? 0 : total >= 500000 ? 0 : 25000;
+  return total + fee;
+}
+
 export function mountShell() {
   const h = document.getElementById('shell-header');
   if (h) h.innerHTML = headerHtml;
@@ -40,6 +48,15 @@ export function updateHeader() {
   }
   const label = document.querySelector('.minicart-wrapper .text .hidden');
   if (label) label.textContent = 'My Cart';
+
+  /* 结账页兜底：金额元素由别处渲染时序决定，这里再同步一次，保证 Total 不会停在 0₫ */
+  const bpTotal = document.getElementById('bp-total');
+  if (bpTotal) {
+    const t = computeShipTotal();
+    bpTotal.textContent = VND(t);
+    bpTotal.setAttribute('data-amount', String(t));
+    bpTotal.setAttribute('data-currency', 'VND');
+  }
 
   const w = document.querySelector('.header.links .link.wishlist .counter.qty');
   if (w) w.textContent = wishlist().length ? `(${wishlist().length})` : '';

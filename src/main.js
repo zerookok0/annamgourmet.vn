@@ -52,6 +52,11 @@ if (/^\/checkout\/?$/.test(path)) {
       hydrateCheckout();
     } catch (e) {}
   });
+  setTimeout(() => {
+    try {
+      hydrateCheckout();
+    } catch (e) {}
+  }, 0);
   window.addEventListener('load', () => {
     try {
       hydrateCheckout();

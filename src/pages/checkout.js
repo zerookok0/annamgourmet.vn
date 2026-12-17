@@ -157,7 +157,18 @@ export function hydrateCheckout() {
   };
   set('agm-sub', VND(t.sub));
   set('agm-fee', t.fee ? VND(t.fee) : 'Free');
-  /* 金额只出现在右侧 Order summary（#bp-total 就在那里）；卡号下方只留安全提示 */
+  /* 金额只出现在右侧 Order summary（#bp-total 就在那里）；卡号下方只留安全提示。
+     有些环境（移动模拟/慢加载）里 checkout 的 DOM 会晚到或被二次渲染重置，
+     这里按几个时间点再补写几次，保证 Total 不会停在 0₫。 */
+  const syncTotal = () => {
+    const totalEl = document.getElementById('bp-total');
+    if (!totalEl) return;
+    totalEl.textContent = VND(t.total);
+    totalEl.setAttribute('data-amount', String(t.total));
+    totalEl.setAttribute('data-currency', 'VND');
+  };
+  syncTotal();
+  [0, 60, 200, 600, 1200, 2000].forEach((ms) => setTimeout(syncTotal, ms));
   const btn = document.getElementById('bp-submit');
   if (btn) {
     const lb = btn.querySelector('.agm-pay-label');
@@ -178,7 +189,11 @@ export function hydrateCheckout() {
   document.querySelectorAll('input[name=ship_method]').forEach((r) => (r.checked = r.value === method));
   const pickBox = document.getElementById('agm-store-pick');
   if (pickBox) pickBox.style.display = method === 'pickup' ? '' : 'none';
-  renderStorePicker();
+  try {
+    renderStorePicker();
+  } catch (e) {
+    console.error('[checkout] store picker failed', e);
+  }
 
   syncCartBridge();
 }
