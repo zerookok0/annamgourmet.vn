@@ -7,6 +7,85 @@ import { VND, esc } from '../lib/fmt.js';
 export const DELIVERY_FEE = 25000;
 export const FREE_FROM = 500000;
 
+/* 门店取自原站 store-locator（17 家；名字/地址/营业时间/电话都是原站的） */
+export const STORES = [
+  { id: 'saigon-center', name: 'Saigon Center', city: 'Ho Chi Minh City', addr: 'Booth B2-11,12, Basement 2, Saigon Centre, 67 Le Loi, Sai Gon Ward', phone: '0392 043 674', hours: '08:30 - 21:30' },
+  { id: 'hai-ba-trung', name: 'Hai Ba Trung', city: 'Ho Chi Minh City', addr: '16-18 Hai Ba Trung, Sai Gon Ward', phone: '0902 668 876', hours: '07:00 - 21:00' },
+  { id: 'saigon-pearl', name: 'Saigon Pearl', city: 'Ho Chi Minh City', addr: 'SH06-SH07, Opal Tower, 92 Nguyen Huu Canh, Thanh My Tay Ward', phone: '0325 919 319', hours: '07:00 - 21:30' },
+  { id: 'landmark-81', name: 'Landmark 81', city: 'Ho Chi Minh City', addr: 'B1-15-16-17, Landmark D, 772 Dien Bien Phu, Thanh My Tay Ward', phone: '0936 140 581', hours: '08:00 - 21:30' },
+  { id: 'estella', name: 'Estella', city: 'Ho Chi Minh City', addr: 'Booth L1-21,22,24 & L2-23, Estella Place, 88 Song Hanh, Binh Trung Ward', phone: '0328 943 085', hours: '08:00 - 21:45' },
+  { id: 'thao-dien', name: 'Thao Dien', city: 'Ho Chi Minh City', addr: '41 Thao Dien, An Khanh Ward', phone: '0903 998 681', hours: '07:00 - 21:30' },
+  { id: 'thao-dien-green', name: 'Thao Dien Green', city: 'Ho Chi Minh City', addr: 'SH07-SH08, Thao Dien Green Tower, 192 Nguyen Van Huong, An Khanh Ward', phone: '0909 538 600', hours: '07:00 - 21:30' },
+  { id: 'masteri', name: 'Masteri', city: 'Ho Chi Minh City', addr: 'T5-B01.05 Masteri Thao Dien, 159 Xa Lo Ha Noi, Thanh My Tay Ward', phone: '0969 883 864', hours: '07:00 - 21:30' },
+  { id: 'q2', name: 'Q2', city: 'Ho Chi Minh City', addr: '168 Nguyen Duy Trinh, Binh Trung Ward', phone: '038 496 4545', hours: '07:00 - 21:30' },
+  { id: 'vista', name: 'Vista', city: 'Ho Chi Minh City', addr: 'Shophouse A-02, Vista Verde, 1 Nguyen Thien Thanh, Thanh My Tay Ward', phone: '0901 635 690', hours: '07:00 - 21:30' },
+  { id: 'feliz-en-vista', name: 'Feliz En Vista', city: 'Ho Chi Minh City', addr: 'Shop 01.05-01.06, Feliz En Vista, 1 Phan Van Dang, Thanh My Tay Ward', phone: '0964 512 407', hours: '07:00 - 21:30' },
+  { id: 'nguyen-van-troi', name: 'Nguyen Van Troi', city: 'Ho Chi Minh City', addr: '1A Nguyen Van Troi, Tan Binh Ward', phone: '0867 673 879', hours: '07:00 - 21:30' },
+  { id: 'phu-my-hung', name: 'Phu My Hung', city: 'Ho Chi Minh City', addr: '101 Nguyen Van Linh, Tan Phong Ward, District 7', phone: '0989 517 149', hours: '07:00 - 21:45' },
+  { id: 'ascentia', name: 'Ascentia', city: 'Ho Chi Minh City', addr: 'Shop 02-03, Ascentia Tower, 240 Nguyen Van Linh, Tan Phong Ward, District 7', phone: '0974 517 098', hours: '07:00 - 21:45' },
+  { id: 'xuan-dieu', name: 'Xuan Dieu', city: 'Ha Noi', addr: '51 Xuan Dieu, Quang An Ward', phone: '0969 191 943', hours: '07:00 - 21:00' },
+  { id: 'long-bien', name: 'Vincom Plaza Long Bien', city: 'Ha Noi', addr: 'L3-01, Vincom Plaza Long Bien, 7-9 Nguyen Van Linh, Long Bien Ward', phone: '0914 461 221', hours: '08:00 - 22:00' },
+  { id: 'hanoi-centre', name: 'Hanoi Centre', city: 'Ha Noi', addr: 'B2-12, Hanoi Centre, 54 Lieu Giai, Ngoc Khanh Ward', phone: '0914 728 855', hours: '09:30 - 22:00' },
+];
+
+export const DEFAULT_STORE = 'estella';
+
+function storeById(id) {
+  return STORES.find((s) => s.id === id) || STORES.find((s) => s.id === DEFAULT_STORE) || STORES[0];
+}
+
+function storeCardHtml(s, selected) {
+  return `<label class="agm-store${selected ? ' active' : ''}" data-store="${esc(s.id)}">
+    <input type="radio" name="pickup_store" value="${esc(s.id)}"${selected ? ' checked' : ''}>
+    <span class="agm-store-name">${esc(s.name)}</span>
+    <span class="agm-store-addr">${esc(s.addr)}</span>
+    <span class="agm-store-meta">${esc(s.city)} · ${esc(s.hours)} · ${esc(s.phone)}</span>
+  </label>`;
+}
+
+/* 门店选择：默认展示全部 17 家；点一家 → 只留这一家，其余收起（可「Change store」再展开） */
+export function renderStorePicker() {
+  const grid = document.getElementById('agm-store-grid');
+  const selectedBox = document.getElementById('agm-store-selected');
+  const hint = document.getElementById('agm-store-hint');
+  if (!grid || !selectedBox) return;
+
+  const saved = localStorage.getItem('agm_store');
+  const current = storeById(saved);
+  /* 没选过时全部平铺展示（不预选），点一家 → 只留这一家 */
+  grid.innerHTML = STORES.map((s) => storeCardHtml(s, !!saved && s.id === current.id)).join('');
+  grid.hidden = false;
+  selectedBox.hidden = true;
+  if (hint) hint.hidden = false;
+
+  const collapse = (s) => {
+    grid.hidden = true;
+    if (hint) hint.hidden = true;
+    selectedBox.hidden = false;
+    selectedBox.innerHTML = `<div class="agm-store-card">
+        <span class="agm-store-name">${esc(s.name)}</span>
+        <span class="agm-store-addr">${esc(s.addr)}</span>
+        <span class="agm-store-meta">${esc(s.city)} · ${esc(s.hours)} · ${esc(s.phone)}</span>
+      </div>
+      <button type="button" class="agm-store-change">Change store</button>`;
+    selectedBox.querySelector('.agm-store-change').addEventListener('click', () => {
+      selectedBox.hidden = true;
+      grid.hidden = false;
+      if (hint) hint.hidden = false;
+    });
+  };
+
+  grid.querySelectorAll('input[name=pickup_store]').forEach((r) =>
+    r.addEventListener('change', () => {
+      localStorage.setItem('agm_store', r.value);
+      grid.querySelectorAll('.agm-store').forEach((el) => el.classList.toggle('active', el.getAttribute('data-store') === r.value));
+      collapse(storeById(r.value));
+    })
+  );
+
+  if (saved) collapse(current);
+}
+
 export function computeTotals() {
   const c = cart();
   const { total } = cartTotals(c);
@@ -94,17 +173,12 @@ export function hydrateCheckout() {
     if (e && !e.value) e.value = u.email || '';
   }
 
-  // 配送方式 / 门店 回填
+  // 配送方式 / 门店
   const method = t.method;
   document.querySelectorAll('input[name=ship_method]').forEach((r) => (r.checked = r.value === method));
   const pickBox = document.getElementById('agm-store-pick');
   if (pickBox) pickBox.style.display = method === 'pickup' ? '' : 'none';
-  const store = localStorage.getItem('agm_store') || 'hcm-est';
-  document.querySelectorAll('input[name=pickup_store]').forEach((r) => {
-    r.checked = r.value === store;
-    const lab = r.closest('.agm-store');
-    if (lab) lab.classList.toggle('active', r.value === store);
-  });
+  renderStorePicker();
 
   syncCartBridge();
 }
@@ -155,15 +229,7 @@ export function initCheckout() {
       hydrateCheckout();
     })
   );
-  document.querySelectorAll('input[name=pickup_store]').forEach((r) =>
-    r.addEventListener('change', () => {
-      localStorage.setItem('agm_store', r.value);
-      document.querySelectorAll('.agm-store').forEach((el) => el.classList.remove('active'));
-      const lab = r.closest('.agm-store');
-      if (lab) lab.classList.add('active');
-      snapshot();
-    })
-  );
+  /* 门店选择的事件在 renderStorePicker() 里绑定（卡片是动态渲染的） */
 
   /* FB 标准购买事件：验证屏弹起的瞬间 */
   let fired = false;

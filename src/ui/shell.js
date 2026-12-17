@@ -28,12 +28,18 @@ export function mountShell() {
 
 export function updateHeader() {
   const { qty, total } = cartTotals(cart());
-  document.querySelectorAll('.minicart-wrapper .counter-number').forEach((el) => {
-    if (el.classList.contains('counter-number')) el.textContent = qty ? String(qty) : '0';
-  });
-  const cq = document.querySelector('.minicart-wrapper .counter.qty');
-  if (cq) cq.classList.toggle('empty', !qty);
-  document.querySelectorAll('.minicart-wrapper .price-minicart .price').forEach((el) => (el.textContent = VND(total)));
+
+  /* 购物车角标：原站 DOM 里有 2 个 .counter-number + 2 个 .price-minicart，
+     这里整块重写成「数量徽标 + 小计」，避免出现 “- - 0 0₫” 这种错位 */
+  const wrap = document.querySelector('.minicart-wrapper .counter.qty');
+  if (wrap) {
+    wrap.innerHTML =
+      `<span class="counter-number">${qty || 0}</span>` +
+      `<span class="price-minicart"><span class="price">${VND(total)}</span></span>`;
+    wrap.classList.toggle('empty', !qty);
+  }
+  const label = document.querySelector('.minicart-wrapper .text .hidden');
+  if (label) label.textContent = 'My Cart';
 
   const w = document.querySelector('.header.links .link.wishlist .counter.qty');
   if (w) w.textContent = wishlist().length ? `(${wishlist().length})` : '';

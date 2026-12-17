@@ -17,19 +17,10 @@
               <span class="agm-ship-label"><strong>Home delivery</strong><small>25.000₫ · free from 500.000₫</small></span></label>
           </div>
           <div class="agm-store-pick" id="agm-store-pick">
-            <p class="agm-hint">Choose the store you want to collect from:</p>
-            <div class="agm-store-grid">
-              <label class="agm-store active"><input type="radio" name="pickup_store" value="hcm-est" checked>
-                <span class="agm-store-name">HCM - Estella</span><span class="agm-store-addr">88 Song Hanh, An Khanh Ward, Thu Duc City, HCMC</span><span class="agm-store-meta">08:00 - 22:00 · 1900 63 64 31</span></label>
-              <label class="agm-store"><input type="radio" name="pickup_store" value="hcm-pmh">
-                <span class="agm-store-name">HCM - Phu My Hung D7</span><span class="agm-store-addr">101 Nguyen Van Linh, Tan Phong Ward, District 7, HCMC</span><span class="agm-store-meta">08:00 - 22:00 · 1900 63 64 31</span></label>
-              <label class="agm-store"><input type="radio" name="pickup_store" value="hcm-taka">
-                <span class="agm-store-name">HCM - Saigon Center D1</span><span class="agm-store-addr">65 Le Loi, Ben Nghe Ward, District 1, HCMC</span><span class="agm-store-meta">09:00 - 22:00 · 1900 63 64 31</span></label>
-              <label class="agm-store"><input type="radio" name="pickup_store" value="hn-tb">
-                <span class="agm-store-name">Ha Noi - Tien Bo</span><span class="agm-store-addr">36 Tien Bo, Xuan Dinh Ward, Ha Noi</span><span class="agm-store-meta">08:00 - 21:30 · 1900 63 64 31</span></label>
-              <label class="agm-store"><input type="radio" name="pickup_store" value="hn-xd">
-                <span class="agm-store-name">Ha Noi - Xuan Dieu</span><span class="agm-store-addr">51 Xuan Dieu, Quang An Ward, Ha Noi</span><span class="agm-store-meta">08:00 - 21:30 · 1900 63 64 31</span></label>
-            </div>
+            <p class="agm-hint" id="agm-store-hint">Tap a store to collect your order from (17 stores):</p>
+            <div class="agm-store-grid" id="agm-store-grid"></div>
+            <div class="agm-store-selected" id="agm-store-selected" hidden></div>
+          </div>
           </div>
         </section>
 
