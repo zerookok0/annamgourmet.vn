@@ -50,7 +50,6 @@ export function renderCart() {
     </table>
     <div class="cart-actions">
       <a href="/" class="action continue"><span>Continue Shopping</span></a>
-      <a href="/checkout" class="action primary checkout"><span>Proceed to Checkout</span></a>
     </div>
   </div>
   <aside class="cart-summary">

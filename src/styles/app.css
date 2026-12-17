@@ -329,8 +329,15 @@ img { max-width: 100%; }
 /* ---------- 购物车 ---------- */
 .cart-container { display: flex; gap: 30px; align-items: flex-start; }
 .cart-main { flex: 1 1 auto; min-width: 0; }
-.cart-summary { width: 320px; border: 1px solid var(--agm-line); padding: 18px; }
-@media (max-width: 991px) { .cart-container { flex-direction: column; } .cart-summary { width: 100%; } }
+.cart-container .cart-summary {
+  width: 320px; flex: 0 0 320px; padding: 18px !important;
+  border: 1px solid var(--agm-line) !important; background: #fafafa;
+}
+.cart-container .cart-summary .block-subtitle {
+  display: block; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 6px;
+}
+.cart-container .cart-summary .agm-wide-btn { display: block !important; width: 100% !important; text-align: center; }
+@media (max-width: 991px) { .cart-container { flex-direction: column; } .cart-container .cart-summary { width: 100%; flex: 1 1 auto; } }
 table.cart.items { width: 100%; border-collapse: collapse; }
 table.cart.items th {
   text-align: left; font-size: 10px; letter-spacing: .6px; text-transform: uppercase;
@@ -346,6 +353,51 @@ table.cart.items .action-delete { color: #bbb; font-size: 18px; text-decoration:
 .agm-sums > div { display: flex; justify-content: space-between; padding: 7px 0; font-size: 12px; border-bottom: 1px dashed var(--agm-line); }
 .agm-sums > div.grand { font-weight: 700; font-size: 15px; border-bottom: 0; }
 .agm-wide-btn { display: block; text-align: center; margin-top: 12px; }
+
+/* 手机端购物车：表格改成一张张卡片，避免 5 列挤成一坨 */
+@media (max-width: 767px) {
+  .cart-container { gap: 18px; }
+  .cart-container .cart-summary {
+    width: 100% !important; flex: 1 1 auto !important; padding: 14px !important;
+    border: 1px solid var(--agm-line) !important; background: #fafafa; margin-top: 2px;
+  }
+  .cart-container .cart-summary .agm-wide-btn { display: block !important; width: 100% !important; text-align: center; }
+  .cart-container .cart-summary .block-subtitle { display: block; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 6px; }
+  .cart-container table.cart.items thead { display: none !important; }
+  .cart-container table.cart.items,
+  .cart-container table.cart.items > tbody,
+  .cart-container table.cart.items tr,
+  .cart-container table.cart.items td {
+    display: block !important; width: auto !important; border: 0 !important;
+  }
+  .cart-container table.cart.items tr.cart.item {
+    position: relative; border: 1px solid var(--agm-line) !important;
+    padding: 12px 12px 8px; margin-bottom: 12px !important; background: #fff;
+  }
+  .cart-container table.cart.items td.col.item {
+    padding: 0 26px 10px 0 !important; display: flex !important; align-items: flex-start; gap: 12px;
+  }
+  .cart-container table.cart.items td.col.item img { width: 64px !important; height: 64px !important; }
+  .cart-container table.cart.items .product-item-name { font-size: 12px; line-height: 1.45; }
+  .cart-container table.cart.items .product-item-sku { margin-top: 4px; font-size: 10px; color: #999; }
+  .cart-container table.cart.items td.col.price,
+  .cart-container table.cart.items td.col.qty,
+  .cart-container table.cart.items td.col.subtotal {
+    display: flex !important; align-items: center; justify-content: space-between;
+    padding: 7px 0 !important; border-top: 1px dashed #eee !important; font-size: 12px;
+  }
+  .cart-container table.cart.items td[data-th]::before {
+    content: attr(data-th); font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: #888;
+  }
+  .cart-container table.cart.items td.col.qty .field.qty { margin: 0 !important; }
+  .cart-container table.cart.items .control-qty-cart { height: 32px; }
+  .cart-container table.cart.items td.col.actions {
+    position: absolute !important; top: 6px; right: 6px; padding: 0 !important; border: 0 !important;
+  }
+  .cart-container table.cart.items .action-delete { font-size: 20px; line-height: 1; color: #bbb !important; }
+  .cart-actions { flex-direction: column; margin-top: 4px; }
+  .cart-actions .action { width: 100%; text-align: center; }
+}
 
 /* ---------- 结账 ---------- */
 .agm-checkout { max-width: 1220px; margin: 0 auto; }
