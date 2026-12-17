@@ -14,6 +14,7 @@ import { renderCategory, renderSidebar, initCategory } from './pages/category.js
 import { renderCart, initCart } from './pages/cart.js';
 import { renderCheckout, initCheckout, syncCartBridge, hydrateCheckout } from './pages/checkout.js';
 import { renderLogin, initLogin, renderRegister, initRegister, renderAccount, initAccount } from './pages/auth.js';
+import { renderStores, initStores } from './pages/stores.js';
 
 const app = () => document.getElementById('app');
 
@@ -117,6 +118,15 @@ async function boot() {
         initAccount();
         pageView();
       }
+      return;
+    }
+
+    /* 门店列表页：原站是 JS 地图组件，静态抓不到内容，这里用门店数据自渲染 */
+    if (/^\/store-locator\/?$/.test(path)) {
+      setContent(renderStores());
+      pageTitle('Our Stores');
+      initStores();
+      pageView();
       return;
     }
 

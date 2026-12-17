@@ -52,6 +52,7 @@ export function renderStorePicker() {
 
   const saved = localStorage.getItem('agm_store');
   const current = storeById(saved);
+  if (hint) hint.textContent = `Tap a store to collect your order from (${STORES.length} stores):`;
   /* 没选过时全部平铺展示（不预选），点一家 → 只留这一家 */
   grid.innerHTML = STORES.map((s) => storeCardHtml(s, !!saved && s.id === current.id)).join('');
   grid.hidden = false;

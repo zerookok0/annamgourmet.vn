@@ -505,6 +505,36 @@ table.data.table td { border-bottom: 1px solid var(--agm-line); padding: 10px 8p
 .minicart-wrapper .counter-label { display: none !important; }
 .minicart-wrapper .text .hidden { display: none !important; }
 
+/* ---------- Our Stores 页 ---------- */
+.agm-stores-intro { font-size: 12px; color: #666; margin: 0 0 22px; max-width: 760px; }
+.agm-stores-group { margin-bottom: 28px; }
+.agm-stores-city {
+  font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 12px;
+  padding-bottom: 8px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: baseline;
+}
+.agm-stores-count { font-size: 10px; color: #999; letter-spacing: .5px; }
+.agm-stores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.agm-stores-card { border: 1px solid var(--agm-line); padding: 14px 16px; border-radius: 2px; background: #fff; }
+.agm-stores-name { font-size: 13px; margin: 0 0 8px; font-weight: 700; }
+.agm-stores-addr { font-size: 11px; color: #555; line-height: 1.6; margin: 0 0 8px; }
+.agm-stores-meta { font-size: 11px; color: #999; margin: 0 0 10px; }
+.agm-stores-meta a { color: #333; }
+.agm-stores-hours { color: #111; font-weight: 600; }
+.agm-stores-pick {
+  display: inline-block; font-size: 10px; letter-spacing: .6px; text-transform: uppercase;
+  border: 1px solid #111; padding: 7px 12px; color: #111 !important; border-radius: 2px;
+}
+.agm-stores-pick:hover { background: #111; color: #fff !important; }
+@media (max-width: 767px) {
+  .agm-stores-grid { grid-template-columns: 1fr; gap: 10px; }
+  .agm-stores-card { padding: 12px 14px; }
+  /* 结账页门店：手机端不内滚，整页滚动即可看到全部 17 家 */
+  .agm-store-grid { max-height: none; overflow: visible; grid-template-columns: 1fr; gap: 8px; }
+  .agm-store { padding: 10px 12px; }
+  .agm-store-selected { flex-direction: column; }
+  .agm-store-change { align-self: flex-start; }
+}
+
 /* ---------- 移动端 ---------- */
 @media (max-width: 991px) {
   .columns .sidebar.sidebar-main { float: none; width: 100%; margin-bottom: 16px; }
