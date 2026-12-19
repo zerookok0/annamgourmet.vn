@@ -3,6 +3,8 @@
  */
 import { STORES } from './checkout.js';
 import { esc } from '../lib/fmt.js';
+import { cart } from '../lib/store.js';
+import { toast } from '../ui/shell.js';
 
 export function renderStores() {
   const cities = [...new Set(STORES.map((s) => s.city))];
@@ -40,11 +42,20 @@ export function initStores() {
   document.querySelectorAll('.agm-stores-card').forEach((card) => {
     const pick = card.querySelector('.agm-stores-pick');
     if (!pick) return;
-    pick.addEventListener('click', () => {
+    pick.addEventListener('click', (e) => {
+      const id = card.getAttribute('data-store');
       try {
-        localStorage.setItem('agm_store', card.getAttribute('data-store'));
+        localStorage.setItem('agm_store', id);
         localStorage.setItem('agm_ship_method', 'pickup');
-      } catch (e) {}
+      } catch (err) {}
+      /* 购物车为空时不要跳结账页（结账页没东西可付） */
+      const items = cart().items;
+      if (!items.length) {
+        e.preventDefault();
+        toast('Your cart is empty — add some products first');
+        return;
+      }
+      toast('Pickup store saved');
     });
   });
 }

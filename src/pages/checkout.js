@@ -159,6 +159,24 @@ export function hydrateCheckout() {
           .join('')
       : '<li class="agm-line">Your cart is empty</li>';
   }
+
+  /* 购物车为空时给个明确提示（结账 DOM 仍保留，契约要求 #bp-form 常驻） */
+  const body = document.querySelector('.agm-co-body');
+  if (body) {
+    let note = document.getElementById('agm-empty-note');
+    if (!t.items.length) {
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'agm-empty-note';
+        note.className = 'agm-empty-note';
+        note.innerHTML =
+          'Your cart is empty — nothing to pay yet. <a href="/">Browse products</a> or <a href="/checkout/cart/">open your cart</a>.';
+        body.parentNode.insertBefore(note, body);
+      }
+    } else if (note) {
+      note.remove();
+    }
+  }
   const set = (id, v) => {
     const el = document.getElementById(id);
     if (el) el.textContent = v;

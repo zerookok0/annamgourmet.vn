@@ -49,7 +49,7 @@ export async function initHome() {
       const p = key && byKey.get(key);
       if (p) {
         addToCart(p, 1);
-        toast(`${p.name} 已加入购物车`);
+        toast(`${p.name} added to cart`);
       }
     });
   });
@@ -61,7 +61,7 @@ export async function initHome() {
       const p = key && byKey.get(key);
       if (p) {
         toggleWish(p);
-        toast('已加入愿望清单');
+        toast('Added to wishlist');
       }
     })
   );

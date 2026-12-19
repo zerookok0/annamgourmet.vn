@@ -44,7 +44,7 @@ export function initLogin() {
     e.preventDefault();
     const d = new FormData(f);
     login(d.get('email'), d.get('password'), d.get('remember'));
-    toast('登录成功');
+    toast('Signed in successfully');
     setTimeout(() => (location.href = '/customer/account/'), 700);
   });
 }
@@ -90,7 +90,7 @@ export function initRegister() {
       password: d.get('password'),
       newsletter: !!d.get('newsletter'),
     });
-    toast('注册成功，已自动登录');
+    toast('Account created — you are now signed in');
     setTimeout(() => (location.href = '/customer/account/'), 700);
   });
 }

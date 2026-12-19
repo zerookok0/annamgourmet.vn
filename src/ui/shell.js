@@ -197,7 +197,7 @@ export function wireGlobalClicks(getProduct) {
       const p = key ? await getProduct(key) : null;
       if (p) {
         addToCart(p, 1);
-        toast(`${p.name} 已加入购物车`);
+        toast(`${p.name} added to cart`);
       }
       return;
     }
@@ -207,7 +207,7 @@ export function wireGlobalClicks(getProduct) {
       const holder = wish.closest('[data-product-key]');
       const key = holder && holder.getAttribute('data-product-key');
       const p = key ? await getProduct(key) : null;
-      if (p) toast('已加入愿望清单');
+      if (p) toast('Added to wishlist');
     }
   });
 }

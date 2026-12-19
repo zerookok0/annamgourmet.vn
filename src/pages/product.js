@@ -166,7 +166,7 @@ export function initProduct(p) {
   if (add)
     add.addEventListener('click', () => {
       addToCart(p, Math.max(1, +qty.value || 1));
-      toast(`${p.name} 已加入购物车`);
+      toast(`${p.name} added to cart`);
     });
 
   const wish = document.getElementById('agm-wish');
@@ -174,7 +174,7 @@ export function initProduct(p) {
     wish.addEventListener('click', (e) => {
       e.preventDefault();
       toggleWish(p);
-      toast('已加入愿望清单');
+      toast('Added to wishlist');
     });
 
   document.querySelectorAll('.agm-pd-tab').forEach((tab) =>
@@ -207,7 +207,7 @@ export function initProduct(p) {
         detail: data.get('detail'),
         at: Date.now(),
       });
-      toast('评价已提交');
+      toast('Review submitted');
       location.reload();
     });
 }

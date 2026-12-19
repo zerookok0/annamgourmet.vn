@@ -284,7 +284,7 @@ function renderWishlist() {
         const p = await loadProduct(key);
         if (p) {
           addToCart(p, 1);
-          toast('已加入购物车');
+          toast('Added to cart');
         }
       });
   });
